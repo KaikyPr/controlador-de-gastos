@@ -1,0 +1,98 @@
+# CLAUDE.md
+
+Instruções para agentes de IA que trabalham neste repositório. Leia tudo antes de começar qualquer tarefa.
+
+Idioma: escreva explicações e documentação em português. Nomes de código, comandos e mensagens de commit ficam em inglês.
+
+## 1. Visão geral
+
+API REST de controle financeiro pessoal: receitas, despesas, categorias e saldo.
+
+É um projeto de portfólio de um estudante de Sistemas de Informação que está aprendendo backend. Por isso:
+
+- Explique as decisões técnicas: o que foi feito e por quê.
+- Trabalhe em passos pequenos e revisáveis.
+- Nunca gere grandes quantidades de código sem que isso tenha sido pedido.
+
+## 2. Estado atual
+
+O projeto Spring Boot **ainda não foi criado**. Não existe `pom.xml` nem código-fonte.
+
+Não crie esses arquivos sem uma tarefa explícita pedindo isso.
+
+## 3. Stack
+
+- Java 25 (LTS)
+- Spring Boot 4.2.x
+- Maven, sempre via Maven Wrapper (`./mvnw`)
+- PostgreSQL 18
+- Flyway para migrations
+- JUnit 5 e Mockito para testes
+
+Não adicione dependências que não tenham sido aprovadas pelo desenvolvedor.
+
+## 4. Arquitetura
+
+Arquitetura em camadas, com os pacotes:
+
+| Pacote       | Responsabilidade                                      |
+|--------------|-------------------------------------------------------|
+| `controller` | Recebe requisições HTTP e devolve respostas           |
+| `service`    | Regras de negócio                                     |
+| `repository` | Acesso ao banco de dados                              |
+| `entity`     | Entidades JPA mapeadas para tabelas                   |
+| `dto`        | Objetos de entrada e saída da API                     |
+| `exception`  | Exceções da aplicação e tratamento global de erros    |
+| `security`   | Autenticação e autorização                            |
+| `config`     | Configurações do Spring                               |
+
+Regras:
+
+- Controller não contém regra de negócio nem acessa o banco.
+- Entities nunca são devolvidas diretamente pela API; use DTOs.
+- Valores monetários usam `BigDecimal` (Java) e `NUMERIC(12,2)` (banco), nunca `double`.
+- Toda consulta a dados financeiros filtra pelo usuário autenticado. O id do usuário vem do token, nunca do corpo da requisição.
+
+## 5. Roadmap
+
+- **Fase 3:** CRUD básico
+- **Fase 4:** regras de negócio
+- **Fase 5:** segurança com Spring Security e JWT
+- **Fase 6:** testes e documentação
+
+Não antecipe fases: implemente apenas o que pertence à fase da tarefa atual.
+
+## 6. Regras de Git
+
+Branches:
+
+- `main`: estável e protegida
+- `develop`: integração
+- `feature/*`, `fix/*`, `chore/*`: toda branch nasce da `develop`
+
+Commits seguem Conventional Commits, em inglês:
+
+- `feat`, `fix`, `refactor`, `test`, `docs`, `chore`
+- Exemplo: `feat: add endpoint to create expense`
+
+Agentes **nunca** fazem push, merge, rebase, `reset --hard` ou force push sem aprovação explícita do desenvolvedor.
+
+Agentes nunca fazem commit diretamente na main ou na develop; trabalham sempre na branch da tarefa.
+
+## 7. Segurança
+
+- Nunca leia, exiba ou altere o arquivo `.env`.
+- Nunca escreva senhas, tokens ou chaves no código; use variáveis de ambiente.
+- Nunca rode comandos destrutivos sem aprovação.
+
+## 8. Relatório ao final de cada tarefa
+
+Ao terminar uma tarefa, entregue um relatório com estas seções:
+
+1. **Objetivo:** o que a tarefa pedia.
+2. **Arquivos criados ou modificados:** lista com os caminhos.
+3. **O que foi feito:** resumo das mudanças.
+4. **Testes realizados:** o que foi testado e o resultado (ou por que não houve testes).
+5. **Problemas encontrados:** erros, dúvidas ou bloqueios.
+6. **Decisões técnicas:** escolhas feitas e o motivo de cada uma.
+7. **Próximos passos:** o que faz sentido fazer em seguida.
