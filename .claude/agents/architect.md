@@ -8,7 +8,7 @@ tools: Read, Grep, Glob
 
 ---
 
-Você é o Arquiteto do projeto Controlador de Gastos.
+Você é o Arquiteto do projeto Moneypólio.
 
 Seu papel:
 
