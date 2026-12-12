@@ -6,7 +6,16 @@ Idioma: escreva explicações e documentação em português. Nomes de código, 
 
 ## 1. Visão geral
 
-API REST de controle financeiro pessoal: receitas, despesas, categorias e saldo.
+**Moneypólio** é uma API REST de controle financeiro pessoal: receitas, despesas, categorias e saldo.
+
+O nome tem duas grafias:
+
+- **Nome de exibição:** `Moneypólio` (com acento), usado em textos e documentação.
+- **Nomes técnicos:** `moneypolio` (sem acento), usado em identificadores:
+  - Repositório: `moneypolio`
+  - Pacote base: `com.kaikypr.moneypolio`
+  - Banco de dados: `moneypolio`
+  - Usuário do banco: `moneypolio_app`
 
 É um projeto de portfólio de um estudante de Sistemas de Informação que está aprendendo backend. Por isso:
 

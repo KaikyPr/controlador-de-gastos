@@ -1,4 +1,4 @@
-# Controlador de Gastos
+# Moneypólio
 
 A personal finance REST API that helps users track their income and expenses in a simple way and better understand where their money goes.
 
@@ -6,7 +6,9 @@ A personal finance REST API that helps users track their income and expenses in 
 
 ## About
 
-Controlador de Gastos ("Expense Tracker" in Portuguese) is a portfolio project built to practice professional backend development with Java and Spring Boot. Each user will be able to register income and expenses, organize them into categories, and see their balance over time.
+Moneypólio is a portfolio project built to practice professional backend development with Java and Spring Boot. Each user will be able to register income and expenses, organize them into categories, and see their balance over time.
+
+The name blends "money" and "monopólio" (Portuguese for "monopoly"): the idea of having full control over your own money.
 
 ## Planned features
 
