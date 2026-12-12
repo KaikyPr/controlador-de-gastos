@@ -61,6 +61,7 @@ Regras:
 - Entities nunca são devolvidas diretamente pela API; use DTOs.
 - Valores monetários usam `BigDecimal` (Java) e `NUMERIC(12,2)` (banco), nunca `double`.
 - Toda consulta a dados financeiros filtra pelo usuário autenticado. O id do usuário vem do token, nunca do corpo da requisição.
+- O modelo de dados está em [docs/database.md](docs/database.md) e deve ser seguido.
 
 ## 5. Roadmap
 
